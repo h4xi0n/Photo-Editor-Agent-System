@@ -1,0 +1,13 @@
+---
+description: PEAS (Photo Editor Agent System) core invariants and coding rules.
+globs: ["peas/**/*.py", "skills/**/*.md", "tests/**/*.py"]
+alwaysApply: false
+---
+
+# PEAS Rules
+
+- Maintain the tiled `float32` linear light invariant (`[0.0, 1.0+]`); never quantize intermediate buffers to 8-bit.
+- Strip GPS EXIF (`IFD 34853`) by default (`strip_gps=True`) and keep telemetry zero-PII.
+- Guard optional decoders (`raw`, `modern`, `hdr`, `color`, `ai-mask`, `vips`, `design`, `metadata`) behind `peas.utils.extras`.
+- Keep all Pydantic v2 models frozen with `extra="forbid"`.
+- Verify changes with `pytest` and `ruff check .`.
